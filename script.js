@@ -2,13 +2,17 @@ var menuBtn = document.getElementById("menuBtn");
 var navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("show");
+    var isOpen = navLinks.classList.toggle("show");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
 var links = navLinks.getElementsByTagName("a");
 for (var i = 0; i < links.length; i++) {
     links[i].addEventListener("click", function () {
         navLinks.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open menu");
     });
 }
 
