@@ -19,7 +19,12 @@ for (var i = 0; i < links.length; i++) {
 var myForm = document.getElementById("contactForm");
 myForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = document.getElementById("name").value;
+    var name = document.getElementById("name").value.trim();
+    var message = document.getElementById("message").value.trim();
+    if (!name || !message) {
+        alert("Please fill your name and message");
+        return;
+    }
     alert("Thank you, " + name + "! Your message has been received.");
     myForm.reset();
 });
